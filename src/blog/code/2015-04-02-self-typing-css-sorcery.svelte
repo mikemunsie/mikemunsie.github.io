@@ -1,3 +1,5 @@
+<!-- title: Self Typing CSS Sorcery -->
+
 <iframe
 	height="300"
 	style="width: 100%;"

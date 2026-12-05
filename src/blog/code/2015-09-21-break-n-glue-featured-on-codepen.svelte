@@ -17,7 +17,7 @@
 </p>
 <p>Here's the result:</p>
 <iframe
-	height="300"
+	height="500"
 	style="width: 100%;"
 	scrolling="no"
 	title="B R E A K + G L U E"
