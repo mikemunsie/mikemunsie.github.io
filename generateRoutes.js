@@ -23,6 +23,17 @@ function toTitleCase(str) {
 	});
 }
 
+/** Optional exact title: `<!-- title: AI is Everywhere -->` at the top of a post. */
+function titleOverride(content) {
+	const match = content.match(/<!--\s*title:\s*([\s\S]*?)\s*-->/);
+	const title = match?.[1].trim();
+	return title || null;
+}
+
+function titleFromFilename(name) {
+	return toTitleCase(name.substring(11).replace(".svelte", "")).replaceAll("-", " ");
+}
+
 /**
  * Strips out the HTML in a string
  * @param  content
@@ -75,9 +86,7 @@ function getCategoryArticles(category) {
 				if (fileStats.name.indexOf(".DS_Store") > -1) return;
 				const file = "./src/blog/" + category + "/" + fileStats.name;
 				const contents = fs.readFileSync(file, "utf-8");
-				const blog_title = toTitleCase(
-					fileStats.name.substring(11).replace(".svelte", "")
-				).replaceAll("-", " ");
+				const blog_title = titleOverride(contents) ?? titleFromFilename(fileStats.name);
 				const blog_date = new Date(fileStats.name.substring(0, 10));
 				const blog_preview = stripHTML(contents);
 

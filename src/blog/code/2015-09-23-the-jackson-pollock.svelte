@@ -1,11 +1,3 @@
-<script>
-	import { onMount } from "svelte";
-	import { getGlobalContext } from "@/context/globalContext";
-
-	const blog = getGlobalContext();
-	onMount(() => blog.setFeaturedImage("/images/jackson-pollock-codepen.jpg"));
-</script>
-
 <iframe
 	height="300"
 	style="width: 100%;"

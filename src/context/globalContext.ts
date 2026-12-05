@@ -20,8 +20,6 @@ export type BlogState = {
 	currentSlug: string;
 	currentArticle: Article;
 	nextArticle: Article;
-	featuredImage: string;
-	setFeaturedImage: (url?: string) => void;
 };
 
 const KEY = "global";

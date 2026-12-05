@@ -1,6 +1,6 @@
 <script>
 	import Highlight from "svelte-highlight";
-	import javascript from "svelte-highlight/languages/javascript";
+	import html from "svelte-highlight/languages/html";
 	import { codeTheme } from "@/lib/codeTheme";
 </script>
 
@@ -23,7 +23,7 @@
 	the reference of your web component and call an exposed function.
 </p>
 <Highlight
-	language={javascript}
+	language={html}
 	code={`
 <my-fancy-select></my-fancy-select>
 <script>
@@ -38,7 +38,7 @@
 	easily. This will help you set the options on the template rather than adding more Javascript.
 </p>
 <Highlight
-	language={javascript}
+	language={html}
 	code={`
 <my-fancy-select wc:setOptions="[{ value: "one", label: "one "}]"></my-fancy-select>
 `}

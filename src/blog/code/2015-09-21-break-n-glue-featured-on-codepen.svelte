@@ -1,11 +1,3 @@
-<script>
-	import { onMount } from "svelte";
-	import { getGlobalContext } from "@/context/globalContext";
-
-	const blog = getGlobalContext();
-	onMount(() => blog.setFeaturedImage("/images/codepen-9-21-2015-featured.png"));
-</script>
-
 <p>
 	<a href="/images/codepen-9-21-2015-featured.png" target="_blank">
 		<img

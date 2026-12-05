@@ -59,8 +59,12 @@ export default defineConfig({
 		generateRoutes()
 	],
 	resolve: {
-		alias: {
-			"@": src
-		}
+		alias: [
+			{
+				find: /^svelte-highlight$/,
+				replacement: fileURLToPath(new URL("./src/lib/Highlight.svelte", import.meta.url))
+			},
+			{ find: "@", replacement: src }
+		]
 	}
 });

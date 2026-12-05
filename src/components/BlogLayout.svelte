@@ -20,7 +20,6 @@
 		Post: Component;
 	} = $props();
 
-	let featuredImage = $state("");
 	setGlobalContext({
 		get category() {
 			return category;
@@ -34,12 +33,6 @@
 		get nextArticle() {
 			return next;
 		},
-		get featuredImage() {
-			return featuredImage;
-		},
-		setFeaturedImage(url = "") {
-			featuredImage = url;
-		}
 	});
 
 	function onKey(event: KeyboardEvent) {
@@ -101,16 +94,6 @@
 					<strong>Michael Munsie</strong><small>Developer & photographer</small>
 				</div>
 			</div>
-			{#if featuredImage}
-				<a
-					class="entry-image"
-					href={featuredImage}
-					data-sveltekit-reload
-					aria-label={"Open featured image for " + article.title}
-				>
-					<img src={featuredImage} alt="" />
-				</a>
-			{/if}
 		</aside>
 
 		<div class="body-column">
@@ -206,15 +189,6 @@
 		font-size: 0.82rem;
 		color: var(--muted);
 	}
-	.entry-image {
-		display: block;
-		margin-top: 2rem;
-		max-width: 15rem;
-	}
-	.entry-image img {
-		width: 100%;
-		height: auto;
-	}
 	.body-column {
 		width: 100%;
 		max-width: 48rem;
@@ -294,9 +268,6 @@
 		}
 		.credit-label {
 			margin-bottom: 0.65rem;
-		}
-		.entry-image {
-			margin-top: 1rem;
 		}
 	}
 </style>

@@ -120,8 +120,9 @@ button {
 	border-radius: 2px;
 	color: #eaeaea;
 }
-.prose :where(pre code.hljs),
-.prose :where(code.hljs) {
+/* Beat the theme's `pre code.hljs { padding: 1em }`. The block already pads the <pre>. */
+.prose pre code.hljs,
+.prose code.hljs {
 	background: transparent;
 	border: 0;
 	border-radius: 0;
