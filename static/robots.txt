@@ -1,0 +1,8 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+# Pre-2014 code notes — kept for the archive, but not for search indexes.
+Disallow: /code/2009-
+Disallow: /code/2010-
+Disallow: /code/2011-
+Disallow: /code/2012-
+Disallow: /code/2013-

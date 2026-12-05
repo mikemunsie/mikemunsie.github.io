@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+	color-scheme: dark;
+	--bg: #111112;
+	--surface: #1a1a1c;
+	--paper: #eeeae2;
+	--muted: #aaa7a2;
+	--line: #393838;
+	--line-ghost: 0 0 transparent;
+	--accent: #ff6552;
+	--mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	--gutter: clamp(20px, 5vw, 78px);
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	background: var(--bg);
+	color: var(--paper);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Shared with the wordmark: gray rules flash/offset on the same pulse. */
+@media (prefers-reduced-motion: no-preference) {
+	html[data-glitch="1"] {
+		animation: line-glitch-burst 420ms steps(1, end);
+	}
+}
+@keyframes line-glitch-burst {
+	0%,
+	100% {
+		--line: #393838;
+		--line-ghost: 0 0 transparent;
+	}
+	12% {
+		--line: #ff6552;
+		--line-ghost: -3px 0 #5ad7ff, 3px 0 #ff6552;
+	}
+	28% {
+		--line: #5ad7ff;
+		--line-ghost: 4px 0 #ff6552, -2px 0 #5ad7ff;
+	}
+	44% {
+		--line: #6a3f3c;
+		--line-ghost: -5px 0 #5ad7ff, 2px 0 #ff6552;
+	}
+	62% {
+		--line: #ff6552;
+		--line-ghost: 3px 0 #5ad7ff, -4px 0 #ff6552;
+	}
+	78% {
+		--line: #393838;
+		--line-ghost: -2px 0 #5ad7ff;
+	}
+}
+
+body {
+	margin: 0;
+	min-width: 280px;
+}
+main {
+	min-height: 65vh;
+}
+
+/* Archive → post: fade page chrome; orbitals live on a fixed overlay above. */
+header,
+main,
+footer {
+	transition: opacity 560ms ease;
+}
+::selection {
+	background: #ff7764;
+	color: #141414;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+button {
+	cursor: pointer;
+}
+.wrap {
+	width: min(calc(100% - 2 * var(--gutter)), 1360px);
+	margin-inline: auto;
+}
+.eyebrow {
+	font: 500 0.68rem/1.45 var(--mono);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.text-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	font-weight: 550;
+}
+.text-link:hover {
+	color: var(--accent);
+}
+.aligncenter {
+	display: block;
+	margin-inline: auto;
+}
+.prose {
+	--tw-prose-body: #d3d0ca;
+	--tw-prose-headings: var(--paper);
+	--tw-prose-links: #ff998b;
+	--tw-prose-bold: var(--paper);
+	--tw-prose-code: var(--paper);
+	--tw-prose-pre-code: #eaeaea;
+	--tw-prose-pre-bg: #0a0a0a;
+	--tw-prose-bullets: var(--muted);
+	--tw-prose-counters: var(--muted);
+	overflow-wrap: anywhere;
+}
+.prose :where(pre) {
+	overflow-x: auto;
+	overflow-wrap: normal;
+	max-width: 100%;
+	background: #0a0a0a;
+	border: 1px solid var(--line);
+	border-radius: 2px;
+	color: #eaeaea;
+}
+.prose :where(pre code.hljs),
+.prose :where(code.hljs) {
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+}
+.prose :where(img, iframe, video) {
+	max-width: 100%;
+}
+.prose :where(a:hover) {
+	color: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
